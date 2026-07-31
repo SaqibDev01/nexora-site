@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #faf8f3;
+  --ink: #16130f;
+  --clay: #b5502b;
+  /* Height of the fixed header — used for sticky offsets and scroll padding. */
+  --header-h: 60px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-h: 68px;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Anchor links (#comments, TOC headings) must clear the fixed header. */
+    scroll-padding-top: calc(var(--header-h) + 1.5rem);
+    /* Stop iOS/Android from inflating text in landscape. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    /* clip (not hidden) so position: sticky keeps working on descendants */
+    overflow-x: clip;
+    /* Long URLs, slugs and unbroken words must never widen the page. */
+    overflow-wrap: break-word;
+  }
+
+  /* Headlines are the most likely thing to be blown out by one long word. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+  }
+
+  /* Media never escapes its column. */
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100%;
+  }
+
+  /* Kill the 300ms tap delay and the grey flash on touch devices. */
+  a,
+  button,
+  [role="button"],
+  input,
+  label,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* iOS Safari zooms the whole page when a focused field is under 16px. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  ::selection {
+    background-color: #b5502b;
+    color: #faf8f3;
+  }
+
+  /* Visible keyboard focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Thin, warm scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f3efe7;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d8cfbf;
+    border-radius: 999px;
+    border: 2px solid #f3efe7;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c3b7a2;
+  }
+}
+
+@layer components {
+  /*
+   * Page gutter. Ramps 16 → 20 → 32px, and never lets content sit under a
+   * notch when the page is rendered edge-to-edge (viewportFit: cover).
+   */
+  .container-sojourn {
+    @apply mx-auto w-full max-w-[1240px];
+    --gutter: 1rem;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  @media (min-width: 400px) {
+    .container-sojourn {
+      --gutter: 1.25rem;
+    }
+  }
+  @media (min-width: 640px) {
+    .container-sojourn {
+      --gutter: 2rem;
+    }
+  }
+
+  /* Small caps meta label used all over the site */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] text-ink-faint sm:text-xs sm:tracking-[0.22em];
+  }
+
+  .link-underline {
+    @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Editorial article body */
+  .prose-sojourn {
+    @apply font-serif text-[1.0625rem] leading-[1.8] text-ink/90 sm:text-[1.135rem] sm:leading-[1.85];
+  }
+  .prose-sojourn p {
+    @apply mb-6;
+  }
+  .prose-sojourn h2 {
+    @apply mb-4 mt-10 scroll-mt-[calc(var(--header-h)+1.5rem)] font-display text-[1.45rem] font-semibold leading-tight text-ink sm:mt-12 sm:text-[1.7rem];
+  }
+  .prose-sojourn h3 {
+    @apply mb-3 mt-8 font-display text-xl font-semibold text-ink sm:text-2xl;
+  }
+  .prose-sojourn a {
+    @apply text-clay underline decoration-clay/30 underline-offset-4 transition-colors hover:decoration-clay;
+  }
+  .prose-sojourn blockquote {
+    @apply my-8 border-l-2 border-clay pl-5 font-display text-xl font-medium not-italic leading-snug text-ink sm:my-9 sm:pl-6 sm:text-2xl;
+  }
+  .prose-sojourn ul {
+    @apply mb-6 list-disc space-y-2 pl-5 marker:text-clay sm:pl-6;
+  }
+  .prose-sojourn ol {
+    @apply mb-6 list-decimal space-y-2 pl-5 marker:text-ink-faint sm:pl-6;
+  }
+  .prose-sojourn strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-sojourn img,
+  .prose-sojourn video,
+  .prose-sojourn iframe {
+    @apply my-8 h-auto w-full rounded-xl;
+  }
+  /* Wide content scrolls inside itself rather than widening the page. */
+  .prose-sojourn pre {
+    @apply my-6 max-w-full overflow-x-auto rounded-xl bg-ink/[0.04] p-4 text-sm;
+  }
+  .prose-sojourn code {
+    @apply break-words rounded bg-ink/[0.06] px-1.5 py-0.5 text-[0.9em];
+  }
+  .prose-sojourn pre code {
+    @apply whitespace-pre bg-transparent p-0;
+  }
+  .prose-sojourn table {
+    @apply my-6 block w-full max-w-full overflow-x-auto text-[0.95em];
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  /* Subtle paper grain */
+  .grain {
+    background-image: radial-gradient(rgba(22, 19, 15, 0.035) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  /* Guarantees a 44x44px minimum hit area without changing the element's
+     visual size — the pseudo-element does the work. Uses ::before because
+     .link-underline already owns ::after. */
+  .tap-target {
+    position: relative;
+  }
+  .tap-target::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+  /* Horizontal scroller that bleeds to the screen edge on small viewports. */
+  .edge-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .edge-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .safe-bottom {
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
