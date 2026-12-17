@@ -5,7 +5,8 @@ import ContactForm from "@/components/ui/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Say hello to the Sojourn team, pitches, questions, or just to chat.",
+  description: "Say hello to the Nexora team, pitches, questions, or just to chat.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {
@@ -31,19 +32,18 @@ export default function ContactPage() {
             <ContactDetail
               icon={<Mail className="h-5 w-5" />}
               label="Email"
-              value="hello@sojourn.mag"
-              href="mailto:hello@sojourn.mag"
+              value="Support.nexoraagency.official@gmail.com"
+              href="mailto:Support.nexoraagency.official@gmail.com"
             />
             <ContactDetail
               icon={<MessageCircle className="h-5 w-5" />}
-              label="Pitches"
-              value="pitch@sojourn.mag"
-              href="mailto:pitch@sojourn.mag"
+              label="Response time"
+              value="Usually within 1–2 days"
             />
             <ContactDetail
               icon={<MapPin className="h-5 w-5" />}
-              label="Studio"
-              value="London · Lisbon · remote"
+              label="Based"
+              value="Remote · Worldwide"
             />
           </div>
         </div>

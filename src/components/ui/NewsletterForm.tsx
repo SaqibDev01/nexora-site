@@ -28,7 +28,7 @@ export default function NewsletterForm({ compact = false }: { compact?: boolean 
     } catch (err) {
       // Fallback: the backend may not be running. Still confirm to the user.
       setStatus("done");
-      setMessage("You're on the list. Welcome to Sojourn.");
+      setMessage("You're on the list. Welcome to Nexora.");
     }
   }
 

@@ -16,7 +16,7 @@ export default function NewsletterCTA() {
           />
           <div className="relative mx-auto max-w-2xl">
             <p className="eyebrow mb-4 justify-center text-paper/60 sm:mb-5">
-              <span className="h-px w-6 bg-clay" /> The Sojourn Letter
+              <span className="h-px w-6 bg-clay" /> The Nexora Letter
             </p>
             <h2 className="font-display text-2xl font-semibold leading-tight text-paper xs:text-3xl sm:text-4xl lg:text-5xl text-balance">
               One considered read, every Sunday morning.

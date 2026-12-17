@@ -7,6 +7,12 @@ import NewsletterCTA from "@/components/home/NewsletterCTA";
 import PostGrid from "@/components/blog/PostGrid";
 import PostCard from "@/components/blog/PostCard";
 import Reveal from "@/components/motion/Reveal";
+import type { Metadata } from "next";
+
+// Canonical → the custom domain, so the temporary *.pages.dev URL never competes in search.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default async function HomePage() {
   const [featured, latest, categories] = await Promise.all([

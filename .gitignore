@@ -8,3 +8,7 @@ tsconfig.tsbuildinfo
 npm-debug.log*
 .env*.local
 next-env.d.ts
+
+# scheduler: keep only the article queue (never token/logs)
+.scheduler/*
+!.scheduler/queue.json

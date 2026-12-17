@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { getPost, getPosts } from "@/lib/api";
 import { pexels, addHeadingIds } from "@/lib/utils";
+import { siteUrl } from "@/lib/site";
 import AuthorCard from "@/components/blog/AuthorCard";
 import PostCard from "@/components/blog/PostCard";
 import Reveal from "@/components/motion/Reveal";
@@ -13,6 +14,12 @@ import EngagementRail from "@/components/blog/EngagementRail";
 import LikeButton from "@/components/blog/LikeButton";
 import ShareBar from "@/components/blog/ShareBar";
 import Comments from "@/components/blog/Comments";
+
+// Pre-render every post to static HTML at build time (required for `output: export`).
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({
   params,
@@ -25,6 +32,7 @@ export async function generateMetadata({
   return {
     title: post.title,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title: post.title,
       description: post.excerpt,
@@ -49,6 +57,32 @@ export default async function PostPage({
 
   return (
     <article className="pb-20">
+      {/* Structured data — Article (SEO / rich results) */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: post.title,
+            description: post.excerpt,
+            image: pexels(post.coverImage, 1200),
+            datePublished: post.publishedAt,
+            dateModified: post.publishedAt,
+            author: {
+              "@type": "Person",
+              name: post.authorInfo?.name || post.authorName || "Nexora",
+            },
+            publisher: { "@type": "Organization", name: "Nexora" },
+            mainEntityOfPage: {
+              "@type": "WebPage",
+              "@id": `${siteUrl()}/blog/${post.slug}`,
+            },
+            articleSection: post.categoryInfo?.name || post.category,
+            keywords: (post.tags || []).join(", "),
+          }),
+        }}
+      />
       {/* Cinematic cover image at the top */}
       <ArticleHero post={post} />
 

@@ -115,7 +115,7 @@ export default function Hero({ lead }: { lead: Post }) {
             transition={{ duration: 0.7 }}
             className="eyebrow mb-5 sm:mb-6"
           >
-            <span className="h-px w-6 bg-clay sm:w-8" /> The Sojourn Journal · Est. 2026
+            <span className="h-px w-6 bg-clay sm:w-8" /> The Nexora Journal · Est. 2026
           </motion.p>
 
           <AnimatedText
@@ -154,7 +154,7 @@ export default function Hero({ lead }: { lead: Post }) {
               href="/about"
               className="link-underline inline-flex min-h-[48px] items-center px-2 text-sm font-medium text-ink"
             >
-              About Sojourn
+              About Nexora
             </Link>
           </motion.div>
 

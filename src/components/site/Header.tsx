@@ -79,10 +79,10 @@ export default function Header({ categories }: { categories: Category[] }) {
           <Link
             href="/"
             className="group -my-2 flex shrink-0 items-baseline gap-1 py-2"
-            aria-label="Sojourn home"
+            aria-label="Nexora home"
           >
             <span className="font-display text-xl font-semibold tracking-tightest text-ink sm:text-2xl">
-              Sojourn
+              Nexora
             </span>
             <span className="h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-clay transition-transform duration-300 group-hover:scale-150" />
           </Link>
@@ -150,7 +150,7 @@ export default function Header({ categories }: { categories: Category[] }) {
           >
             <div className="container-sojourn flex h-[60px] items-center justify-between sm:h-[68px]">
               <span className="font-display text-xl font-semibold text-ink sm:text-2xl">
-                Sojourn
+                Nexora
               </span>
               <button
                 ref={closeRef}

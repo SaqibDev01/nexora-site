@@ -28,17 +28,18 @@ export const metadata: Metadata = {
   // localhost meant social scrapers were handed http://localhost:3000/... URLs.
   metadataBase: new URL(siteUrl()),
   title: {
-    default: "Sojourn: Stories worth slowing down for",
-    template: "%s · Sojourn",
+    default: "Nexora — Modern Lifestyle, Travel & Living",
+    template: "%s · Nexora",
   },
   description:
-    "A modern magazine on travel, design, culture, and the art of living well. Stories worth slowing down for.",
-  keywords: ["blog", "magazine", "travel", "design", "culture", "food", "lifestyle"],
+    "Nexora is a modern lifestyle magazine on travel, wellness, food, design, culture, and the art of living well.",
+  keywords: ["lifestyle", "blog", "magazine", "travel", "wellness", "design", "culture", "food"],
   openGraph: {
-    title: "Sojourn: Stories worth slowing down for",
-    description: "A modern magazine on travel, design, culture, and the art of living well.",
+    title: "Nexora — Modern Lifestyle, Travel & Living",
+    description:
+      "A modern lifestyle magazine on travel, wellness, food, design, culture, and the art of living well.",
     type: "website",
-    siteName: "Sojourn",
+    siteName: "Nexora",
   },
   twitter: { card: "summary_large_image" },
 };
@@ -63,6 +64,38 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${display.variable} ${serif.variable} ${sans.variable}`}>
       <head>
+        {/* Structured data — WebSite + Organization (SEO / rich results) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": `${siteUrl()}/#organization`,
+                  name: "Nexora",
+                  url: siteUrl(),
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": `${siteUrl()}/#website`,
+                  url: siteUrl(),
+                  name: "Nexora",
+                  description:
+                    "A modern lifestyle magazine on travel, wellness, food, design, culture, and the art of living well.",
+                  publisher: { "@id": `${siteUrl()}/#organization` },
+                },
+              ],
+            }),
+          }}
+        />
+        {/* Google AdSense — site verification + ad serving */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7160830121558952"
+          crossOrigin="anonymous"
+        />
         {/*
           Framer Motion serialises its `initial` state into the SSR markup, so
           every revealed section ships as opacity:0 and every headline word as

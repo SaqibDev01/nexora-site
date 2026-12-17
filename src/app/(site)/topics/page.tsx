@@ -9,7 +9,8 @@ import AnimatedText from "@/components/motion/AnimatedText";
 
 export const metadata: Metadata = {
   title: "Topics",
-  description: "Browse Sojourn by topic: travel, design, culture, technology, food and lifestyle.",
+  description: "Browse Nexora by topic: travel, design, culture, technology, food and lifestyle.",
+  alternates: { canonical: "/topics" },
 };
 
 export default async function TopicsPage() {

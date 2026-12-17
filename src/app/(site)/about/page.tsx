@@ -9,7 +9,8 @@ import { pexels } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Sojourn is a modern magazine on travel, design, culture and the art of living well.",
+  description: "Nexora is a modern magazine on travel, design, culture and the art of living well.",
+  alternates: { canonical: "/about" },
 };
 
 const VALUES = [
@@ -35,7 +36,7 @@ export default async function AboutPage() {
       {/* Intro */}
       <section className="container-sojourn">
         <p className="eyebrow mb-5 sm:mb-6">
-          <span className="h-px w-6 bg-clay" /> About Sojourn
+          <span className="h-px w-6 bg-clay" /> About Nexora
         </p>
         <AnimatedText
           as="h1"
@@ -44,7 +45,7 @@ export default async function AboutPage() {
         />
         <Reveal delay={0.3}>
           <p className="mt-7 max-w-2xl font-serif text-lg leading-relaxed text-ink-soft text-pretty sm:mt-8 sm:text-xl">
-            Sojourn began with a simple frustration: the internet had made reading
+            Nexora began with a simple frustration: the internet had made reading
             feel like work. We wanted somewhere calm, a place for considered
             writing and beautiful images about travel, design, culture, food and
             the small art of living well. This is that place.
